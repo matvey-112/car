@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кликер: Путь к Легенде 🏆</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .game-container {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 36px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .status-section {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.3);
+            transition: all 0.5s ease;
+        }
+
+        .status-title {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .status-name {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .status-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .progress-container {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            height: 20px;
+            overflow: hidden;
+            margin-top: 15px;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #fff 0%, #ffd700 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        .stat-box {
+            flex: 1;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid #e9ecef;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .tap-button {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.15s;
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+            margin: 20px auto;
+            display: block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tap-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s;
+        }
+
+        .tap-button:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .tap-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.6);
+        }
+
+        .tap-button:active {
+            transform: scale(0.95);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .level-up {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 40px 60px;
+            border-radius: 20px;
+            font-size: 32px;
+            font-weight: bold;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            z-index: 1000;
+            display: none;
+            animation: levelUpAnimation 0.5s ease;
+        }
+
+        .level-up.show {
+            display: block;
+        }
+
+        @keyframes levelUpAnimation {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .reset-button {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+
+        .reset-button:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+
+        .click-effect {
+            position: absolute;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 24px;
+            pointer-events: none;
+            animation: floatUp 1s ease-out forwards;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px);
+            }
+        }
+
+        .status-section.level-1 { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); }
+        .status-section.level-2 { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); }
+        .status-section.level-3 { background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%); }
+        .status-section.level-4 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .status-section.level-5 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .status-section.level-6 { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .status-section.level-7 { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <h1>🏆 Путь к Легенде</h1>
+        <p class="subtitle">Кликай и улучшай свой статус!</p>
+
+        <div class="status-section level-1" id="statusSection">
+            <div class="status-icon" id="statusIcon">🌱</div>
+            <div class="status-title">Твой статус</div>
+            <div class="status-name" id="statusName">Новичок</div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+                <div class="progress-text" id="progressText">0 / 50</div>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-label">Всего кликов</div>
+                <div class="stat-value" id="totalClicks">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Уровень</div>
+                <div class="stat-value" id="level">1</div>
+            </div>
+        </div>
+
+        <button class="tap-button" id="tapButton">
+            КЛИКАЙ!
+        </button>
+
+        <button class="reset-button" id="resetButton">
+            Сбросить прогресс
+        </button>
+    </div>
+
+    <div class="level-up" id="levelUp">
+        🎉 НОВЫЙ СТАТУС! 🎉
+    </div>
+
+    <script>
+        // Система статусов
+        const statuses = [
+            { name: 'Новичок', icon: '🌱', threshold: 0, next: 50 },
+            { name: 'Любитель', icon: '⭐', threshold: 50, next: 150 },
+            { name: 'Профессионал', icon: '🔥', threshold: 150, next: 300 },
+            { name: 'Мастер', icon: '💎', threshold: 300, next: 500 },
+            { name: 'Эксперт', icon: '👑', threshold: 500, next: 750 },
+            { name: 'Легенда', icon: '🏆', threshold: 750, next: 1000 },
+            { name: 'Бог Кликов', icon: '⚡', threshold: 1000, next: Infinity }
+        ];
+
+        let totalClicks = parseInt(localStorage.getItem('totalClicks')) || 0;
+        let currentLevel = 0;
+
+        const tapButton = document.getElementById('tapButton');
+        const totalClicksDisplay = document.getElementById('totalClicks');
+        const levelDisplay = document.getElementById('level');
+        const statusName = document.getElementById('statusName');
+        const statusIcon = document.getElementById('statusIcon');
+        const statusSection = document.getElementById('statusSection');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        const levelUpDiv = document.getElementById('levelUp');
+        const resetButton = document.getElementById('resetButton');
+
+        // Обновление интерфейса
+        function updateUI() {
+            totalClicksDisplay.textContent = totalClicks;
+            
+            // Определение текущего уровня
+            let newLevel = 0;
+            for (let i = statuses.length - 1; i >= 0; i--) {
+                if (totalClicks >= statuses[i].threshold) {
+                    newLevel = i;
+                    break;
+                }
+            }
+
+            // Проверка на повышение уровня
+            if (newLevel > currentLevel) {
+                currentLevel = newLevel;
+                showLevelUp();
+            }
+
+            currentLevel = newLevel;
+            levelDisplay.textContent = currentLevel + 1;
+
+            const currentStatus = statuses[currentLevel];
+            statusName.textContent = currentStatus.name;
+            statusIcon.textContent = currentStatus.icon;
+            
+            // Обновление класса для изменения цвета
+            statusSection.className = 'status-section level-' + (currentLevel + 1);
+
+            // Прогресс-бар
+            if (currentStatus.next === Infinity) {
+                progressBar.style.width = '100%';
+                progressText.textContent = 'МАКСИМУМ!';
+            } else {
+                const progress = ((totalClicks - currentStatus.threshold) / (currentStatus.next - currentStatus.threshold)) * 100;
+                progressBar.style.width = Math.min(progress, 100) + '%';
+                progressText.textContent = `${totalClicks} / ${currentStatus.next}`;
+            }
+
+            // Сохранение в localStorage
+            localStorage.setItem('totalClicks', totalClicks);
+        }
+
+        // Эффект клика
+        function createClickEffect(e) {
+            const effect = document.createElement('div');
+            effect.className = 'click-effect';
+            effect.textContent = '+1';
+            
+            const rect = tapButton.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            effect.style.left = x + 'px';
+            effect.style.top = y + 'px';
+            
+            tapButton.appendChild(effect);
+            
+            setTimeout(() => {
+                effect.remove();
+            }, 1000);
+        }
+
+        // Показать уведомление о повышении уровня
+        function showLevelUp() {
+            levelUpDiv.classList.add('show');
+            setTimeout(() => {
+                levelUpDiv.classList.remove('show');
+            }, 2000);
+        }
+
+        // Обработчик клика
+        tapButton.addEventListener('click', (e) => {
+            totalClicks++;
+            updateUI();
+            createClickEffect(e);
+        });
+
+        // Сброс прогресса
+        resetButton.addEventListener('click', () => {
+            if (confirm('Вы уверены, что хотите сбросить весь прогресс?')) {
+                totalClicks = 0;
+                currentLevel = 0;
+                localStorage.removeItem('totalClicks');
+                updateUI();
+            }
+        });
+
+        // Инициализация
+        updateUI();
+    </script>
+</body>
+</html>
